@@ -1,6 +1,6 @@
 FROM condaforge/miniforge3:latest
 LABEL io.github.snakemake.containerized="true"
-LABEL io.github.snakemake.conda_env_hash="698f3853b94fc1bab8a8d529e6495e2f4d6af92a007cffedf8484952b2a21011"
+LABEL io.github.snakemake.conda_env_hash="2031cd99a1f08e4f7eb04c9de908177c50c407a4773e4b243177053207795485"
 
 # Step 2: Retrieve conda environments
 
@@ -103,7 +103,7 @@ COPY workflow/envs/rtracklayer.yml /conda-envs/ad2411a11f8886f06eaf5ae0af7a2582/
 
 # Conda environment:
 #   source: workflow/envs/te.yml
-#   prefix: /conda-envs/c4b565a9ee40a6be82be171208e594cd
+#   prefix: /conda-envs/b07379e040ee234bb88121a11027b929
 #   name: tetranscripts
 #   channels: 
 #     - conda-forge
@@ -111,11 +111,20 @@ COPY workflow/envs/rtracklayer.yml /conda-envs/ad2411a11f8886f06eaf5ae0af7a2582/
 #     - defaults
 #   dependencies:
 #     - tetranscripts=2.2.3
+#     # tetranscripts depends on bioconductor-deseq (DESeq1), whose last build is for
+#     # R 4.0. Unpinned, the solver backtracks through every newer R/Python/pysam
+#     # build to reach that, which takes many minutes. Pinning the versions it ends
+#     # up with anyway keeps the solve fast.
+#     - python=3.10
+#     - r-base=4.0.5
+#     - bioconductor-deseq=1.39.0
+#     - bioconductor-deseq2=1.28.0
+#     - pysam=0.20.0
 #     - pip
 #     - pip:
 #         - TElocal==1.1.3
-RUN mkdir -p /conda-envs/c4b565a9ee40a6be82be171208e594cd
-COPY workflow/envs/te.yml /conda-envs/c4b565a9ee40a6be82be171208e594cd/environment.yaml
+RUN mkdir -p /conda-envs/b07379e040ee234bb88121a11027b929
+COPY workflow/envs/te.yml /conda-envs/b07379e040ee234bb88121a11027b929/environment.yaml
 
 # Conda environment:
 #   source: workflow/envs/trim_galore.yml
@@ -142,6 +151,6 @@ RUN conda env create --prefix /conda-envs/24b8923f8e4abe077ffe95b01bfc1652 --fil
     conda env create --prefix /conda-envs/d5cd58d499e48dfcf2ddba99fbbc70ed --file /conda-envs/d5cd58d499e48dfcf2ddba99fbbc70ed/environment.yaml && \
     conda env create --prefix /conda-envs/8bda2bb25358eea446fa54587cd1f747 --file /conda-envs/8bda2bb25358eea446fa54587cd1f747/environment.yaml && \
     conda env create --prefix /conda-envs/ad2411a11f8886f06eaf5ae0af7a2582 --file /conda-envs/ad2411a11f8886f06eaf5ae0af7a2582/environment.yaml && \
-    conda env create --prefix /conda-envs/c4b565a9ee40a6be82be171208e594cd --file /conda-envs/c4b565a9ee40a6be82be171208e594cd/environment.yaml && \
+    conda env create --prefix /conda-envs/b07379e040ee234bb88121a11027b929 --file /conda-envs/b07379e040ee234bb88121a11027b929/environment.yaml && \
     conda env create --prefix /conda-envs/4df970466a873ab6bad20311e5c763da --file /conda-envs/4df970466a873ab6bad20311e5c763da/environment.yaml && \
     conda clean --all -y
